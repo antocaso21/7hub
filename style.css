@@ -245,13 +245,22 @@ main p:last-child{margin-bottom:0}
 @media (max-width:700px){.header-inner{min-height:76px}.site-nav{top:75px}}
 
 
-/* FIX definitivo: selettore lingua singolo nell'angolo destro dell'intestazione. */
+/* 7Hub - single language button at the far-right of the header (December 2026). */
 .header-inner > .site-nav{order:1;margin-left:auto}
-.header-inner > .language-switch{order:2;margin-left:12px!important;margin-right:0!important;padding:0!important;gap:0!important;flex-shrink:0;border:0!important;box-shadow:none!important;background:transparent!important}
-.header-inner > .language-switch .lang-choice.is-current{display:none!important}
-.header-inner > .language-switch .lang-choice:not(.is-current){display:inline-flex!important;align-items:center;justify-content:center;min-width:61px;min-height:42px;padding:10px 16px;border:0;border-radius:999px;background:linear-gradient(115deg,#32116d,#7732da);color:#fff;font-size:.81rem;font-weight:850;letter-spacing:.045em;text-decoration:none;box-shadow:0 6px 16px rgba(66,20,127,.16);transition:background .16s ease,transform .16s ease}
-.header-inner > .language-switch .lang-choice:not(.is-current):hover{background:linear-gradient(115deg,#6230ba,#ca398d);color:#fff;transform:translateY(-1px)}
-.header-inner > .language-switch .lang-choice:not(.is-current):focus-visible{outline:3px solid #ff8a2a;outline-offset:3px}
-@media (min-width:1121px){.header-inner > .menu-toggle{order:3}}
-@media (max-width:1120px){.header-inner > .menu-toggle{order:1;margin-left:auto}.header-inner > .language-switch{order:2;margin-left:0!important}.header-inner > .site-nav{order:3;margin-left:0}}
-@media (max-width:390px){.header-inner > .language-switch .lang-choice:not(.is-current){min-width:50px;min-height:38px;padding:8px 11px}}
+.header-inner > .lang-toggle{order:2;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;min-width:72px;min-height:42px;margin-left:10px;padding:8px 13px;border-radius:999px;background:linear-gradient(115deg,#32116d,#7732da);color:#fff;font-size:.81rem;line-height:1;font-weight:850;letter-spacing:.045em;text-decoration:none;box-shadow:0 6px 16px rgba(66,20,127,.16);transition:background .16s ease,transform .16s ease}
+.header-inner > .lang-toggle svg{display:block;width:17px;height:17px;flex-shrink:0}
+.header-inner > .lang-toggle:hover{background:linear-gradient(115deg,#6230ba,#ca398d);color:#fff;transform:translateY(-1px)}
+.header-inner > .lang-toggle:focus-visible{outline:3px solid #ff8a2a;outline-offset:3px}
+@media (min-width:1121px){.header-inner > .site-nav{gap:clamp(9px,1vw,17px)}.header-inner > .lang-toggle{margin-left:10px}.header-inner > .menu-toggle{order:3}}
+@media (max-width:1120px){.header-inner > .menu-toggle{order:1;margin-left:auto}.header-inner > .lang-toggle{order:2;margin-left:0;min-width:69px;min-height:40px}.header-inner > .site-nav{order:3;margin-left:0}}
+@media (max-width:390px){.header-inner > .lang-toggle{min-width:58px;min-height:38px;gap:5px;padding:6px 9px}.header-inner > .lang-toggle svg{width:15px;height:15px}}
+
+/* Language button is a real sibling AFTER the main nav, never inserted inside the menu. */
+.header-inner{display:flex;align-items:center}
+.header-inner > .logo{order:0}
+.header-inner > .site-nav{order:1;margin-left:auto}
+.header-inner > .lang-toggle{order:2;display:inline-flex!important;align-items:center;justify-content:center;flex-shrink:0;gap:7px;min-width:66px;background:linear-gradient(120deg,#33106e,#8c31d4);color:#fff!important;padding:10px 13px;border-radius:999px;font-weight:800;line-height:1;text-decoration:none}
+.header-inner > .lang-toggle svg{height:16px;width:16px}
+.header-inner > .lang-toggle:hover{background:#a22ac8;color:#fff!important}
+@media (min-width:1121px){.header-inner > .menu-toggle{display:none!important}.header-inner > .lang-toggle{margin-left:12px}}
+@media (max-width:1120px){.header-inner > .menu-toggle{order:1;margin-left:auto;display:inline-flex}.header-inner > .lang-toggle{order:2;margin-left:4px}.header-inner > .site-nav{order:3;display:none;margin:0}.header-inner > .site-nav.is-open{display:flex}}
