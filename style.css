@@ -218,3 +218,40 @@ main p:last-child{margin-bottom:0}
 .home-governance .btn{flex-shrink:0}
 @media(max-width:900px){.leadership-grid{grid-template-columns:1fr}.leadership-monogram{min-height:250px}.home-governance-inner{flex-direction:column;align-items:start}.site-nav a+a{margin-left:0}.site-nav{gap:6px}.page-hero p{max-width:100%}}
 @media(max-width:600px){.leadership-monogram{min-height:200px}.leadership-orbit{height:115px;width:115px}.leadership-orbit span{font-size:2.4rem}.home-governance-inner{padding-top:30px}}
+
+/* IT/EN switch — always visible, accessible on mobile and desktop. */
+.language-switch{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;border:1px solid #d5c3eb;border-radius:999px;background:#fff;padding:3px;box-shadow:0 2px 9px rgba(37,13,91,.08)}
+.lang-choice{min-width:37px;min-height:36px;padding:7px 8px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-size:.81rem;font-weight:850;letter-spacing:.04em;color:#3a2165;text-decoration:none}
+.lang-choice:hover{background:#f4eaff;color:#29105e}
+.lang-choice.is-current{background:#2d0f63;color:#fff;pointer-events:none}
+.lang-choice:focus-visible{outline:3px solid #ff8a2a;outline-offset:3px}
+.header-inner .language-switch{margin-left:auto}
+.header-inner .site-nav{flex-shrink:1}
+@media (min-width:981px){.header-inner .site-nav{gap:clamp(7px,1vw,18px)}.header-inner .language-switch{margin-left:7px}.site-nav a{font-size:.77rem}}
+@media (max-width:980px){.header-inner .language-switch{margin-left:auto;margin-right:6px}.lang-choice{min-width:35px;min-height:35px}}
+@media (max-width:390px){.logo-label{font-size:1.15rem}.logo-label small{font-size:.44rem}.logo-symbol{width:33px;height:33px}.lang-choice{min-width:30px;padding:6px}.header-inner{gap:6px}}
+.project-wordmark{display:flex;align-items:center;justify-content:center;min-height:145px;border-radius:16px;background:linear-gradient(135deg,#2c115e,#9b338e);color:#fff;font-size:clamp(1.3rem,2.4vw,2.2rem);font-weight:850;line-height:1.15;text-align:center;letter-spacing:-.03em}
+
+/* Responsive navigation alongside the new language selector. */
+@media (min-width:1121px){.site-nav{order:1}.language-switch{order:2}.menu-toggle{order:3}}
+@media (max-width:1120px){
+ .menu-toggle{display:inline-flex;order:2}
+ .header-inner .language-switch{order:1;margin-left:auto;margin-right:6px}
+ .site-nav{display:none;position:absolute;top:87px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:20px 24px 28px;flex-direction:column;align-items:stretch;box-shadow:0 14px 25px rgba(0,0,0,.13);gap:4px}
+ .site-nav.is-open{display:flex}
+ .site-nav a{font-size:1rem;padding:9px 3px}
+ .site-nav .nav-cta{text-align:center;padding:13px}
+}
+@media (max-width:700px){.header-inner{min-height:76px}.site-nav{top:75px}}
+
+
+/* FIX definitivo: selettore lingua singolo nell'angolo destro dell'intestazione. */
+.header-inner > .site-nav{order:1;margin-left:auto}
+.header-inner > .language-switch{order:2;margin-left:12px!important;margin-right:0!important;padding:0!important;gap:0!important;flex-shrink:0;border:0!important;box-shadow:none!important;background:transparent!important}
+.header-inner > .language-switch .lang-choice.is-current{display:none!important}
+.header-inner > .language-switch .lang-choice:not(.is-current){display:inline-flex!important;align-items:center;justify-content:center;min-width:61px;min-height:42px;padding:10px 16px;border:0;border-radius:999px;background:linear-gradient(115deg,#32116d,#7732da);color:#fff;font-size:.81rem;font-weight:850;letter-spacing:.045em;text-decoration:none;box-shadow:0 6px 16px rgba(66,20,127,.16);transition:background .16s ease,transform .16s ease}
+.header-inner > .language-switch .lang-choice:not(.is-current):hover{background:linear-gradient(115deg,#6230ba,#ca398d);color:#fff;transform:translateY(-1px)}
+.header-inner > .language-switch .lang-choice:not(.is-current):focus-visible{outline:3px solid #ff8a2a;outline-offset:3px}
+@media (min-width:1121px){.header-inner > .menu-toggle{order:3}}
+@media (max-width:1120px){.header-inner > .menu-toggle{order:1;margin-left:auto}.header-inner > .language-switch{order:2;margin-left:0!important}.header-inner > .site-nav{order:3;margin-left:0}}
+@media (max-width:390px){.header-inner > .language-switch .lang-choice:not(.is-current){min-width:50px;min-height:38px;padding:8px 11px}}
